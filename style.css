@@ -351,7 +351,9 @@ section.wrap:last-of-type > :last-child,
 /* research themes band */
 .themes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-bottom:2.6rem}
 /* wide feature tile (RAMSES) — one card: image as wide as a topic tile below, text fills the rest */
-.theme-wide{display:grid;grid-template-columns:calc((100% - 2.4rem) / 3) 1fr;margin-bottom:1.2rem;
+/* three parts: render (one topic-tile wide) | text | square patch as tall as the card */
+.theme-wide{--rw-img:calc((100% - 2.4rem) / 3);display:grid;
+  grid-template-columns:var(--rw-img) 1fr calc(var(--rw-img) * .625);margin-bottom:1.2rem;
   align-items:stretch;border:1px solid var(--hair);border-radius:var(--r);background:var(--surface);
   overflow:hidden;transition:transform .28s ease,border-color .28s ease}
 .theme-wide:hover{transform:translateY(-4px);border-color:var(--sci-1)}
@@ -362,10 +364,15 @@ section.wrap:last-of-type > :last-child,
 .theme-wide .rw-body .tname{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
   color:var(--sci-1);margin-bottom:.5rem}
 .theme-wide .rw-body p{font-size:.92rem;line-height:1.5;color:var(--text);margin:0}
+.theme-wide .rw-patch{border-left:1px solid var(--hair);display:flex;align-items:center;justify-content:center;
+  padding:1.2rem;background:radial-gradient(80% 80% at 50% 50%, var(--sci-glow), transparent 70%)}
+.theme-wide .rw-patch img{width:100%;height:100%;object-fit:contain;display:block}
 .theme-wide .rw-body .rw-credit{margin-top:.9rem;font-size:.62rem;letter-spacing:.06em;color:var(--text-dim);opacity:.8}
 @media(max-width:760px){
   .theme-wide{grid-template-columns:1fr}
   .theme-wide .rw-thumb{aspect-ratio:16/10;min-height:0;border-right:none;border-bottom:1px solid var(--hair)}
+  .theme-wide .rw-patch{border-left:none;border-top:1px solid var(--hair);padding:1.2rem 0}
+  .theme-wide .rw-patch img{width:auto;height:auto;max-width:150px;max-height:150px}
 }
 @media(max-width:760px){.themes{grid-template-columns:1fr}}
 .theme{border:1px solid var(--hair);border-radius:var(--r);background:var(--surface);
