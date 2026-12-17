@@ -187,6 +187,7 @@ h1 em{font-style:italic;font-weight:400}
 .lb-text .lb-title{font-weight:500;font-size:1.5rem;line-height:1.2;font-style:italic}
 .lb-text .lb-year{font-size:.78rem;letter-spacing:.08em;color:var(--text-dim)}
 .lb-text .lb-desc{color:var(--text-dim);font-size:1rem;line-height:1.6;margin-top:.3rem}
+.lb-text .lb-desc:empty{display:none}
 .lb-text .lb-buy{margin-top:1rem;align-self:flex-start;font-family:var(--mono);font-size:.74rem;
   letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:#fff;
   background:var(--art-1);border:1px solid var(--art-1);padding:.7rem 1.1rem;border-radius:var(--r);
@@ -361,6 +362,7 @@ section.wrap:last-of-type > :last-child,
 .theme-wide .rw-body .tname{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
   color:var(--sci-1);margin-bottom:.5rem}
 .theme-wide .rw-body p{font-size:.92rem;line-height:1.5;color:var(--text);margin:0}
+.theme-wide .rw-body .rw-credit{margin-top:.9rem;font-size:.62rem;letter-spacing:.06em;color:var(--text-dim);opacity:.8}
 @media(max-width:760px){
   .theme-wide{grid-template-columns:1fr}
   .theme-wide .rw-thumb{aspect-ratio:16/10;min-height:0;border-right:none;border-bottom:1px solid var(--hair)}
