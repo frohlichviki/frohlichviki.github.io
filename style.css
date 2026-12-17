@@ -156,7 +156,6 @@ h1 em{font-style:italic;font-weight:400}
 @media(max-width:560px){.gallery{columns:1}.gallery[data-active="travel"]{columns:2}}
 .shot{break-inside:avoid;margin-bottom:1rem;border:1px solid var(--hair);border-radius:var(--r);
   overflow:hidden;background:var(--surface);cursor:pointer;position:relative;
-  content-visibility:auto;contain-intrinsic-size:auto 320px;
   transition:transform .28s ease,border-color .28s ease}
 .shot:hover{transform:translateY(-4px);border-color:var(--c1,var(--art-1))}
 .shot img{width:100%;height:auto;display:block}
@@ -324,8 +323,12 @@ footer a:hover{color:var(--text)}
 .shead-cv{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 .shead-cv h2{font-weight:400;font-size:clamp(1.5rem,3vw,2.1rem);font-style:italic}
 
-/* breathing room before footer on the about page */
-.about section:last-of-type{padding-bottom:clamp(3rem,7vw,5rem)}
+/* same breathing room above the footer on every page */
+section.wrap:last-of-type{padding-bottom:clamp(2rem,4vw,3rem)}
+section.wrap:last-of-type > :last-child,
+.tabpanel > :last-child{margin-bottom:0}
+.gallery{margin-bottom:-1rem} /* cancel the last tile's own gap */
+.theme .tlink{margin-top:.6rem}
 
 /* ---------- TAB PANELS (science: research / outreach / talks) ---------- */
 .tabpanel{display:none}
