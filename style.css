@@ -238,12 +238,18 @@ h1 em{font-style:italic;font-weight:400}
 }
 
 /* ---------- FOOTER ---------- */
-footer{border-top:1px solid var(--hair);padding:2.4rem var(--gut);
-  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+footer{border-top:1px solid var(--hair);padding:2.4rem var(--gut);position:relative;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
   font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;
   color:var(--text-dim)}
 footer a{color:inherit;text-decoration:none}
 footer a:hover{color:var(--text)}
+/* email pinned to the exact page centre; first item hugs the left margin, last the right */
+footer span:has(> a[href^="mailto:"]){position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+@media(max-width:640px){
+  footer{flex-direction:column;gap:.6rem;text-align:center}
+  footer span:has(> a[href^="mailto:"]){position:static;transform:none}
+}
 
 /* ---------- ABOUT (neutral seam where both sides meet) ---------- */
 .about .field{background:
@@ -343,21 +349,21 @@ section.wrap:last-of-type > :last-child,
 
 /* research themes band */
 .themes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-bottom:2.6rem}
-/* wide feature tile (RAMSES) — image (1 col) + text (2 cols), equal height, own classes to avoid .theme conflicts */
-.theme-wide{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-bottom:1.2rem;
-  align-items:stretch}
-.theme-wide .rw-thumb{grid-column:span 1;overflow:hidden;border:1px solid var(--hair);
-  border-radius:var(--r);background:var(--surface);min-height:100%}
+/* wide feature tile (RAMSES) — one card: image as wide as a topic tile below, text fills the rest */
+.theme-wide{display:grid;grid-template-columns:calc((100% - 2.4rem) / 3) 1fr;margin-bottom:1.2rem;
+  align-items:stretch;border:1px solid var(--hair);border-radius:var(--r);background:var(--surface);
+  overflow:hidden;transition:transform .28s ease,border-color .28s ease}
+.theme-wide:hover{transform:translateY(-4px);border-color:var(--sci-1)}
+.theme-wide .rw-thumb{overflow:hidden;border-right:1px solid var(--hair);min-height:100%;
+  background:radial-gradient(120% 120% at 30% 20%, var(--sci-glow), transparent 60%),var(--bg-soft)}
 .theme-wide .rw-thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.theme-wide .rw-body{grid-column:span 2;display:flex;flex-direction:column;justify-content:center;
-  border:1px solid var(--hair);border-radius:var(--r);background:var(--surface);padding:1.4rem 1.6rem}
+.theme-wide .rw-body{display:flex;flex-direction:column;justify-content:center;padding:1.4rem 1.6rem}
 .theme-wide .rw-body .tname{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
   color:var(--sci-1);margin-bottom:.5rem}
 .theme-wide .rw-body p{font-size:.92rem;line-height:1.5;color:var(--text);margin:0}
 @media(max-width:760px){
   .theme-wide{grid-template-columns:1fr}
-  .theme-wide .rw-thumb,.theme-wide .rw-body{grid-column:span 1}
-  .theme-wide .rw-thumb{aspect-ratio:16/10;min-height:0}
+  .theme-wide .rw-thumb{aspect-ratio:16/10;min-height:0;border-right:none;border-bottom:1px solid var(--hair)}
 }
 @media(max-width:760px){.themes{grid-template-columns:1fr}}
 .theme{border:1px solid var(--hair);border-radius:var(--r);background:var(--surface);
